@@ -1,0 +1,63 @@
+#__css-var-inspector-overlay__ {
+  font-family: 'SF Mono', 'Fira Code', 'Consolas', 'Monaco', monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  background: #1e1e2e;
+  color: #cdd6f4;
+  border: 1px solid #585b70;
+  border-radius: 8px;
+  padding: 10px 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+  max-width: 420px;
+  min-width: 200px;
+  pointer-events: auto;
+}
+
+#__css-var-inspector-overlay__ * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.__css-var-inspector-title__ {
+  color: #89b4fa;
+  font-weight: 600;
+  font-size: 11px;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #313244;
+}
+
+.__css-var-inspector-row__ {
+  padding: 3px 0;
+}
+
+.__css-var-inspector-prop__ {
+  color: #cba6f7;
+}
+
+.__css-var-inspector-found__ {
+  color: #a6e3a1;
+}
+
+.__css-var-inspector-none__ {
+  color: #6c7086;
+  font-style: italic;
+}
+
+.__css-var-inspector-close__ {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: none;
+  border: none;
+  color: #6c7086;
+  font-size: 16px;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 4px;
+}
+
+.__css-var-inspector-close__:hover {
+  color: #cdd6f4;
+}
