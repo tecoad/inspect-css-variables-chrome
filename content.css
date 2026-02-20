@@ -72,6 +72,27 @@
   font-style: italic;
 }
 
+.__css-var-inspector-tw-btn__ {
+  display: block;
+  width: 100%;
+  margin-top: 10px !important;
+  padding: 5px 10px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  background: #313244;
+  color: #89b4fa;
+  border: 1px solid #585b70;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.__css-var-inspector-tw-btn__:hover {
+  background: #45475a;
+  border-color: #89b4fa;
+}
+
 .__css-var-inspector-close__ {
   position: absolute;
   top: 6px;

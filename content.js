@@ -204,6 +204,43 @@ function showOverlay(targetEl, results) {
     overlay.appendChild(row);
   }
 
+  // Copy as Tailwind button
+  if (hasAnyVar) {
+    const twMap = {
+      'color': 'text',
+      'background-color': 'bg',
+      'border-color': 'border',
+      'box-shadow': 'shadow'
+    };
+
+    const twBtn = document.createElement('button');
+    twBtn.className = '__css-var-inspector-tw-btn__';
+    twBtn.textContent = 'Copy as Tailwind';
+    twBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const classes = [];
+      for (const prop of TARGET_PROPS) {
+        const vars = results[prop];
+        if (vars && vars.length > 0) {
+          const prefix = twMap[prop];
+          const varClean = vars[0].replace(/^--/, '');
+          classes.push(`${prefix}-${varClean}`);
+        }
+      }
+      const twString = classes.join(' ');
+      navigator.clipboard.writeText(twString).then(() => {
+        const orig = twBtn.textContent;
+        twBtn.textContent = '✓ Copied!';
+        twBtn.classList.add('__css-var-inspector-copied__');
+        setTimeout(() => {
+          twBtn.textContent = orig;
+          twBtn.classList.remove('__css-var-inspector-copied__');
+        }, 1000);
+      });
+    });
+    overlay.appendChild(twBtn);
+  }
+
   // Close button
   const closeBtn = document.createElement('button');
   closeBtn.className = '__css-var-inspector-close__';
