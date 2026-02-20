@@ -1,4 +1,8 @@
 // CSS Variables Inspector - Content Script
+if (!window.__cssVarInspectorLoaded) {
+window.__cssVarInspectorLoaded = true;
+
+(() => {
 
 const TARGET_PROPS = ['color', 'background-color', 'border-color', 'box-shadow'];
 
@@ -251,18 +255,26 @@ function handleClick(event) {
   showOverlay(target, results);
 }
 
-// Activation
+// State
+let isActive = false;
+
 function activate() {
+  if (isActive) return;
+  isActive = true;
   document.addEventListener('click', handleClick, true);
   document.addEventListener('mouseover', handleMouseOver, true);
   document.addEventListener('mouseout', handleMouseOut, true);
+  document.addEventListener('keydown', handleKeyDown, true);
   document.body.style.cursor = 'crosshair';
 }
 
 function deactivate() {
+  if (!isActive) return;
+  isActive = false;
   document.removeEventListener('click', handleClick, true);
   document.removeEventListener('mouseover', handleMouseOver, true);
   document.removeEventListener('mouseout', handleMouseOut, true);
+  document.removeEventListener('keydown', handleKeyDown, true);
   document.body.style.cursor = '';
   removeOverlay();
 
@@ -272,8 +284,30 @@ function deactivate() {
   }
 }
 
-// Expose for background script
-window.__cssVarInspectorDeactivate = deactivate;
+// Esc to deactivate
+function handleKeyDown(event) {
+  if (event.key === 'Escape') {
+    deactivate();
+    chrome.runtime.sendMessage({ action: 'deactivated' });
+  }
+}
 
-// Auto-activate on injection
+// Listen for messages from background
+chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  if (message.action === 'activate') {
+    activate();
+    sendResponse({ active: true });
+  } else if (message.action === 'deactivate') {
+    deactivate();
+    sendResponse({ active: false });
+  } else if (message.action === 'getState') {
+    sendResponse({ active: isActive });
+  }
+  return true;
+});
+
+// Auto-activate on first injection
 activate();
+
+})();
+}
