@@ -140,6 +140,7 @@ function showOverlay(targetEl, results) {
   overlay.appendChild(title);
 
   // Results
+  const computedStyle = getComputedStyle(targetEl);
   let hasAnyVar = false;
   for (const prop of TARGET_PROPS) {
     const vars = results[prop];
@@ -147,9 +148,47 @@ function showOverlay(targetEl, results) {
       hasAnyVar = true;
       const row = document.createElement('div');
       row.className = '__css-var-inspector-row__';
-      row.innerHTML =
-        `<span class="__css-var-inspector-prop__">${prop}:</span> ` +
-        `<span class="__css-var-inspector-found__">${vars.join(', ')}</span>`;
+
+      const propSpan = document.createElement('span');
+      propSpan.className = '__css-var-inspector-prop__';
+      propSpan.textContent = prop + ': ';
+      row.appendChild(propSpan);
+
+      vars.forEach((varName, i) => {
+        if (i > 0) row.appendChild(document.createTextNode(', '));
+
+        const varSpan = document.createElement('span');
+        varSpan.className = '__css-var-inspector-varname__';
+        varSpan.textContent = varName;
+        varSpan.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const existing = varSpan.parentElement.querySelector('.__css-var-inspector-value__');
+          if (existing) {
+            existing.remove();
+            return;
+          }
+          const resolved = computedStyle.getPropertyValue(varName).trim();
+          const valueSpan = document.createElement('span');
+          valueSpan.className = '__css-var-inspector-value__';
+          valueSpan.textContent = ' → ' + (resolved || 'empty');
+          valueSpan.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            const copyText = `${varName}: ${resolved || 'empty'};`;
+            navigator.clipboard.writeText(copyText).then(() => {
+              valueSpan.classList.add('__css-var-inspector-copied__');
+              const orig = valueSpan.textContent;
+              valueSpan.textContent = ' ✓ copied';
+              setTimeout(() => {
+                valueSpan.textContent = orig;
+                valueSpan.classList.remove('__css-var-inspector-copied__');
+              }, 1000);
+            });
+          });
+          varSpan.after(valueSpan);
+        });
+        row.appendChild(varSpan);
+      });
+
       overlay.appendChild(row);
     }
   }

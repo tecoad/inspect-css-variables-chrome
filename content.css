@@ -40,6 +40,33 @@
   color: #a6e3a1;
 }
 
+.__css-var-inspector-varname__ {
+  color: #a6e3a1;
+  cursor: pointer;
+  border-bottom: 1px dashed #a6e3a155;
+  transition: color 0.15s;
+}
+
+.__css-var-inspector-varname__:hover {
+  color: #f5e0dc;
+}
+
+.__css-var-inspector-value__ {
+  color: #fab387;
+  font-size: 11px;
+  cursor: pointer;
+  border-bottom: 1px dashed #fab38755;
+  transition: color 0.15s;
+}
+
+.__css-var-inspector-value__:hover {
+  color: #f5e0dc;
+}
+
+.__css-var-inspector-copied__ {
+  color: #a6e3a1 !important;
+}
+
 .__css-var-inspector-none__ {
   color: #6c7086;
   font-style: italic;
